@@ -1,0 +1,6 @@
+{
+  "name": "Campus Lost & Found",
+  "description": "Mobile-first campus lost and found app powered by Google Sheets and Google Drive with offline support, light and dark mode, and admin moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

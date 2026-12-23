@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-steel: #4A6FA5;
+  --color-steel-dark: #3B5B8A;
+  --color-steel-light: #7AA2D6;
+  --color-coral: #E88D72;
+  --color-coral-dark: #D67558;
+  --color-coral-light: #F0A189;
+  --color-campus-success: #2E8B63;
+  --color-campus-canvas: #F6F8FA;
+  --color-campus-canvas-dark: #0D131B;
+}
+
+@layer base {
+  html {
+    font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F6F8FA;
+    color: #172230;
+    overflow-x: hidden;
+    min-height: 100dvh;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark body {
+    background-color: #0D131B;
+    color: #F1F5F9;
+    letter-spacing: 0.008em;
+  }
+}
+
+/* Safe-area support for iOS notches / home indicators & Android gesture bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.mb-safe-bar {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal chip strips while preserving swipe scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft glass surface tokens */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+html.dark .glass-bar {
+  background: rgba(18, 26, 37, 0.84);
+}
+
+/* Soft elevation matching 24px card grammar */
+.card-soft {
+  box-shadow: 0 8px 28px -12px rgba(23, 34, 48, 0.10), 0 1px 3px rgba(23, 34, 48, 0.04);
+}
+html.dark .card-soft {
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.sheet-shadow {
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.14);
+}
+html.dark .sheet-shadow {
+  box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.65);
+}
+
+/* Official Google Sign-In button styles (adapted for light/dark) */
+.gsi-material-button {
+  -webkit-user-select: none;
+  user-select: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 20px;
+  position: relative;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+html.dark .gsi-material-button {
+  background-color: #1c2736;
+  border-color: #334155;
+  color: #f8fafc;
+}
+.gsi-material-button:hover:not(:disabled) {
+  box-shadow: 0 6px 18px -6px rgba(74, 111, 165, 0.35);
+}
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.gsi-material-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Compositor-only entrance transitions */
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-modal-pop {
+  animation: modal-pop 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-fade-in {
+  animation: fade-in 180ms ease;
+}
+.animate-toast-in {
+  animation: toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
